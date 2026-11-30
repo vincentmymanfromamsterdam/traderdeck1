@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-28 03:59 UTC",
+ "updated_at": "2026-11-30 19:00 UTC",
  "asof": "2026-11-27",
  "model": {
   "state": "CORR",
@@ -369,7 +369,7 @@
    "date": "2026-11-27",
    "model": "D",
    "state": "CORR",
-   "ibd": "Market In Correction",
+   "ibd": "Uptrend Under Pressure",
    "dd20": 7
   }
  ]
