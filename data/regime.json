@@ -1,16 +1,16 @@
 {
- "updated_at": "2026-12-02 17:33 UTC",
- "asof": "2026-12-01",
+ "updated_at": "2026-12-03 17:30 UTC",
+ "asof": "2026-12-02",
  "model": {
   "state": "CORR",
   "regime": "D",
   "since": "2026-11-17"
  },
  "nasdaq": {
-  "close": 24800.05,
-  "chg": 1.31,
-  "vs50": -4.0,
-  "vs200": -1.6,
+  "close": 24689.01,
+  "chg": -0.45,
+  "vs50": -4.3,
+  "vs200": -2.0,
   "dd20": 4,
   "dd_dates": [
    "2026-11-05",
@@ -19,12 +19,6 @@
    "2026-11-19"
   ],
   "last20": [
-   {
-    "d": "2026-11-03",
-    "dd": false,
-    "cap": false,
-    "vix": false
-   },
    {
     "d": "2026-11-04",
     "dd": false,
@@ -138,14 +132,20 @@
     "dd": false,
     "cap": false,
     "vix": false
+   },
+   {
+    "d": "2026-12-02",
+    "dd": false,
+    "cap": false,
+    "vix": false
    }
   ]
  },
  "sp500": {
-  "close": 7404.2,
-  "chg": 0.81,
-  "vs50": -2.4,
-  "vs200": 0.6,
+  "close": 7401.26,
+  "chg": -0.04,
+  "vs50": -2.3,
+  "vs200": 0.5,
   "dd20": 7,
   "dd_dates": [
    "2026-11-05",
@@ -158,17 +158,17 @@
   ]
  },
  "russell": {
-  "close": 2766.06,
-  "vs50": -0.5,
-  "vs200": -1.7,
+  "close": 2781.24,
+  "vs50": 0.1,
+  "vs200": -1.2,
   "ratio_vs50": true,
-  "ratio_chg20": 0.4
+  "ratio_chg20": 1.1
  },
  "rally": {
-  "day": 6,
+  "day": 7,
   "start": "2026-11-23",
   "low": 22513.01,
-  "ftd_from": "2026-12-02",
+  "ftd_from": "2026-12-03",
   "ftd_thr": 2.1
  },
  "ftd": {
@@ -222,7 +222,7 @@
     "2026-11-17",
     "2026-11-19"
    ],
-   "close": 19.26,
+   "close": 18.38,
    "last": {
     "date": "2026-11-19",
     "close": 28.44,
@@ -377,6 +377,13 @@
   },
   {
    "date": "2026-12-01",
+   "model": "D",
+   "state": "CORR",
+   "ibd": "Confirmed Uptrend",
+   "dd20": 4
+  },
+  {
+   "date": "2026-12-02",
    "model": "D",
    "state": "CORR",
    "ibd": "Confirmed Uptrend",
