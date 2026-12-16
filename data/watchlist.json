@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-11-27 10:34 UTC",
+ "updated_at": "2026-12-16 20:12 UTC",
  "tickers": [
   {
    "ticker": "BLLN",
@@ -50,6 +50,11 @@
    "ticker": "KSS",
    "added": "2026-11-27",
    "source": "05b U&R"
+  },
+  {
+   "ticker": "ZETA",
+   "added": "2026-12-16",
+   "source": "05 watchlist"
   }
  ]
 }
