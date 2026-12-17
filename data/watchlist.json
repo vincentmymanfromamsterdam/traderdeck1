@@ -1,15 +1,10 @@
 {
- "updated_at": "2026-12-17 10:45 UTC",
+ "updated_at": "2026-12-17 10:46 UTC",
  "tickers": [
   {
    "ticker": "VSAT",
    "added": "2026-11-10",
    "source": "05 watchlist"
-  },
-  {
-   "ticker": "FISV",
-   "added": "2026-11-13",
-   "source": "06 chart"
   },
   {
    "ticker": "KSS",
