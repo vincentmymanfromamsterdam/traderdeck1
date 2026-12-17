@@ -12,11 +12,6 @@
    "source": "06 chart"
   },
   {
-   "ticker": "AMPX",
-   "added": "2026-11-09",
-   "source": "05 screener"
-  },
-  {
    "ticker": "VSAT",
    "added": "2026-11-10",
    "source": "05 watchlist"
