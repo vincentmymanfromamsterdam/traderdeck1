@@ -5,6 +5,11 @@
    "ticker": "LIFE",
    "added": "2026-12-17",
    "source": "05 market scan"
+  },
+  {
+   "ticker": "AVGO",
+   "added": "2026-12-17",
+   "source": "05 watchlist"
   }
  ]
 }
