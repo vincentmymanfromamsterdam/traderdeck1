@@ -2,11 +2,6 @@
  "updated_at": "2026-12-17 10:45 UTC",
  "tickers": [
   {
-   "ticker": "BLLN",
-   "added": "2026-11-09",
-   "source": "06 chart"
-  },
-  {
    "ticker": "VSAT",
    "added": "2026-11-10",
    "source": "05 watchlist"
