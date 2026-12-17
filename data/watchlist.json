@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17 10:47 UTC",
+ "updated_at": "2026-12-17 10:48 UTC",
  "tickers": [
   {
    "ticker": "LIFE",
@@ -13,6 +13,11 @@
   },
   {
    "ticker": "PANW",
+   "added": "2026-12-17",
+   "source": "05 watchlist"
+  },
+  {
+   "ticker": "LSCC",
    "added": "2026-12-17",
    "source": "05 watchlist"
   }
