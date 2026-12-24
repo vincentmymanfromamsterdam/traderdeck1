@@ -1,65 +1,65 @@
 {
-  "updated_at": "2026-12-23 02:33 UTC",
-  "updated_date": "2026-12-23",
+  "updated_at": "2026-12-24 02:43 UTC",
+  "updated_date": "2026-12-24",
   "futures": [
     {
       "ticker": "ES=F",
       "name": "E-mini S&P 500",
-      "price": 7360.75,
-      "chg_1d": -0.73,
-      "chg_1w": 6.69,
-      "chg_52w_hi": 5.42,
-      "chg_ytd": 6.67,
+      "price": 7445.0,
+      "chg_1d": 0.83,
+      "chg_1w": 6.78,
+      "chg_52w_hi": 6.67,
+      "chg_ytd": 7.89,
       "spark": [
-        1.06,
         3.21,
         0.26,
-        2.77
+        2.77,
+        -0.42
       ]
     },
     {
       "ticker": "NQ=F",
       "name": "E-mini Nasdaq 100",
-      "price": 27637.75,
-      "chg_1d": -1.92,
-      "chg_1w": 7.34,
-      "chg_52w_hi": 6.79,
-      "chg_ytd": 8.87,
+      "price": 28110.0,
+      "chg_1d": 1.06,
+      "chg_1w": 7.09,
+      "chg_52w_hi": 8.69,
+      "chg_ytd": 10.73,
       "spark": [
-        1.94,
         4.33,
         -0.06,
-        2.95
+        2.95,
+        -1.29
       ]
     },
     {
       "ticker": "YM=F",
       "name": "E-mini Dow Jones",
-      "price": 50140.0,
-      "chg_1d": -0.13,
-      "chg_1w": 4.99,
-      "chg_52w_hi": 2.27,
-      "chg_ytd": 3.13,
+      "price": 50561.0,
+      "chg_1d": 0.77,
+      "chg_1w": 5.48,
+      "chg_52w_hi": 3.19,
+      "chg_ytd": 4.0,
       "spark": [
-        0.37,
         2.16,
         1.13,
-        1.38
+        1.38,
+        -0.07
       ]
     },
     {
       "ticker": "RTY=F",
       "name": "E-mini Russell 2000",
-      "price": 2693.8,
-      "chg_1d": -0.86,
-      "chg_1w": 4.06,
-      "chg_52w_hi": 4.98,
-      "chg_ytd": 6.79,
+      "price": 2711.3,
+      "chg_1d": 0.54,
+      "chg_1w": 4.0,
+      "chg_52w_hi": 6.27,
+      "chg_ytd": 7.48,
       "spark": [
-        0.71,
         2.44,
         -0.73,
-        2.49
+        2.49,
+        -0.75
       ]
     }
   ],
@@ -67,91 +67,91 @@
     {
       "ticker": "^VIX",
       "name": "VIX Index",
-      "price": 17.35,
-      "chg_1d": 2.06,
-      "chg_1w": -31.69,
-      "chg_52w_hi": 28.8,
-      "chg_ytd": 19.57,
+      "price": 15.68,
+      "chg_1d": -9.63,
+      "chg_1w": -34.03,
+      "chg_52w_hi": 15.29,
+      "chg_ytd": 8.06,
       "spark": [
-        -6.42,
         -14.26,
         -14.67,
-        -2.24
+        -2.24,
+        2.06
       ]
     },
     {
       "ticker": "^VVIX",
       "name": "VVIX",
-      "price": 87.35,
-      "chg_1d": -0.03,
-      "chg_1w": -17.45,
-      "chg_52w_hi": 2.48,
-      "chg_ytd": -3.05,
+      "price": 81.53,
+      "chg_1d": -6.66,
+      "chg_1w": -18.38,
+      "chg_52w_hi": -3.22,
+      "chg_ytd": -9.51,
       "spark": [
-        -5.6,
         -6.91,
         -5.82,
-        -0.23
+        -0.23,
+        -0.03
       ]
     },
     {
       "ticker": "DX-Y.NYB",
       "name": "US Dollar Index",
-      "price": 106.166,
-      "chg_1d": 0.01,
-      "chg_1w": 0.42,
+      "price": 106.207,
+      "chg_1d": 0.09,
+      "chg_1w": -0.39,
       "chg_52w_hi": 8.35,
-      "chg_ytd": 7.87,
+      "chg_ytd": 7.91,
       "spark": [
-        0.85,
         -0.53,
         0.23,
-        -0.12
+        -0.12,
+        -0.05
       ]
     },
     {
       "ticker": "EURUSD=X",
       "name": "EUR/USD",
-      "price": 1.0699,
-      "chg_1d": -0.07,
-      "chg_1w": -0.57,
-      "chg_52w_hi": -9.3,
-      "chg_ytd": -8.95,
+      "price": 1.0692,
+      "chg_1d": -0.1,
+      "chg_1w": 0.19,
+      "chg_52w_hi": -9.28,
+      "chg_ytd": -9.01,
       "spark": [
-        -0.82,
         0.55,
         -0.47,
-        0.24
+        0.24,
+        -0.04
       ]
     },
     {
       "ticker": "GBPUSD=X",
       "name": "GBP/USD",
-      "price": 1.2786,
-      "chg_1d": 0.06,
-      "chg_1w": -0.42,
-      "chg_52w_hi": -5.38,
-      "chg_ytd": -5.1,
+      "price": 1.277,
+      "chg_1d": -0.21,
+      "chg_1w": 0.08,
+      "chg_52w_hi": -5.47,
+      "chg_ytd": -5.22,
       "spark": [
-        -0.63,
         0.25,
         -0.07,
-        -0.04
+        -0.04,
+        0.16
       ]
     },
     {
       "ticker": "USDJPY=X",
       "name": "USD/JPY",
-      "price": 161.638,
-      "chg_1d": -0.03,
-      "chg_1w": -0.1,
-      "chg_52w_hi": 3.5,
-      "chg_ytd": 3.13,
+      "price": 161.775,
+      "chg_1d": 0.1,
+      "chg_1w": -0.23,
+      "chg_52w_hi": 3.64,
+      "chg_ytd": 3.22,
       "spark": [
-        0.22,
         -0.4,
         0.12,
-        0.0
+        0.0,
+        -0.05
       ]
     }
   ],
@@ -159,61 +159,61 @@
     {
       "ticker": "GC=F",
       "name": "Gold Futures",
-      "price": 3621.2,
-      "chg_1d": -0.4,
-      "chg_1w": -3.13,
-      "chg_52w_hi": -19.58,
-      "chg_ytd": -16.36,
+      "price": 3638.8,
+      "chg_1d": 0.87,
+      "chg_1w": 0.0,
+      "chg_52w_hi": -20.07,
+      "chg_ytd": -15.96,
       "spark": [
-        -2.66,
         2.63,
         -1.52,
-        -1.14
+        -1.14,
+        -0.79
       ]
     },
     {
       "ticker": "SI=F",
       "name": "Silver Futures",
-      "price": 41.825,
-      "chg_1d": -0.24,
-      "chg_1w": -2.59,
-      "chg_52w_hi": -41.12,
-      "chg_ytd": -40.72,
+      "price": 42.26,
+      "chg_1d": 3.13,
+      "chg_1w": 2.12,
+      "chg_52w_hi": -44.75,
+      "chg_ytd": -40.1,
       "spark": [
-        -3.63,
         4.69,
         -1.33,
-        -1.92
+        -1.92,
+        -2.26
       ]
     },
     {
       "ticker": "HG=F",
       "name": "Copper Futures",
-      "price": 5.485,
-      "chg_1d": 1.27,
-      "chg_1w": 4.61,
-      "chg_52w_hi": -0.25,
-      "chg_ytd": -2.75,
+      "price": 5.497,
+      "chg_1d": 2.01,
+      "chg_1w": 5.26,
+      "chg_52w_hi": -4.67,
+      "chg_ytd": -2.54,
       "spark": [
-        -0.4,
         3.62,
         -0.53,
-        0.61
+        0.61,
+        -0.51
       ]
     },
     {
       "ticker": "PL=F",
       "name": "Platinum Futures",
-      "price": 1314.6,
-      "chg_1d": -0.12,
-      "chg_1w": 0.69,
-      "chg_52w_hi": -41.38,
-      "chg_ytd": -38.16,
+      "price": 1357.5,
+      "chg_1d": 4.1,
+      "chg_1w": 7.84,
+      "chg_52w_hi": -44.99,
+      "chg_ytd": -36.14,
       "spark": [
-        -3.58,
         4.85,
         0.1,
-        -0.37
+        -0.37,
+        -0.93
       ]
     }
   ],
@@ -221,61 +221,61 @@
     {
       "ticker": "CL=F",
       "name": "WTI Crude Oil",
-      "price": 84.04,
-      "chg_1d": 2.56,
-      "chg_1w": 10.46,
-      "chg_52w_hi": 44.03,
-      "chg_ytd": 46.62,
+      "price": 81.31,
+      "chg_1d": -3.59,
+      "chg_1w": 3.79,
+      "chg_52w_hi": 43.3,
+      "chg_ytd": 41.85,
       "spark": [
-        2.97,
         4.05,
         -0.32,
-        0.85
+        0.85,
+        2.93
       ]
     },
     {
       "ticker": "BZ=F",
       "name": "Brent Crude Oil",
-      "price": 90.84,
-      "chg_1d": 0.25,
-      "chg_1w": 9.22,
-      "chg_52w_hi": 45.95,
-      "chg_ytd": 49.53,
+      "price": 88.37,
+      "chg_1d": -5.89,
+      "chg_1w": 2.54,
+      "chg_52w_hi": 45.73,
+      "chg_ytd": 45.47,
       "spark": [
-        3.62,
         4.04,
         0.4,
-        0.66
+        0.66,
+        3.63
       ]
     },
     {
       "ticker": "NG=F",
       "name": "Natural Gas",
-      "price": 3.514,
-      "chg_1d": 0.43,
-      "chg_1w": -8.77,
-      "chg_52w_hi": -17.16,
-      "chg_ytd": -2.87,
+      "price": 3.146,
+      "chg_1d": -12.1,
+      "chg_1w": -19.27,
+      "chg_52w_hi": -27.94,
+      "chg_ytd": -13.05,
       "spark": [
-        1.17,
         -7.44,
         -1.0,
-        -2.02
+        -2.02,
+        2.29
       ]
     },
     {
       "ticker": "RB=F",
       "name": "RBOB Gasoline",
-      "price": 2.4915,
-      "chg_1d": 0.85,
-      "chg_1w": 7.82,
-      "chg_52w_hi": 42.61,
-      "chg_ytd": 46.71,
+      "price": 2.4773,
+      "chg_1d": -1.04,
+      "chg_1w": 2.93,
+      "chg_52w_hi": 45.97,
+      "chg_ytd": 45.88,
       "spark": [
-        4.16,
         2.3,
         -0.39,
-        0.73
+        0.73,
+        1.33
       ]
     }
   ],
@@ -284,314 +284,314 @@
       "ticker": "^IRX",
       "tenor": "3M",
       "name": "13W T-Bill",
-      "yield_pct": 4.33,
-      "chg_1d_bps": 2.7,
-      "chg_1w": 1.36,
-      "chg_52w_hi": 21.8,
-      "chg_ytd": 22.56
+      "yield_pct": 4.34,
+      "chg_1d_bps": 0.5,
+      "chg_1w": 1.4,
+      "chg_52w_hi": 22.35,
+      "chg_ytd": 22.7
     },
     {
       "ticker": "^FVX",
       "tenor": "5Y",
       "name": "5Y Treasury",
-      "yield_pct": 4.85,
-      "chg_1d_bps": -0.1,
-      "chg_1w": 3.85,
-      "chg_52w_hi": 30.56,
-      "chg_ytd": 29.79
+      "yield_pct": 4.87,
+      "chg_1d_bps": 1.6,
+      "chg_1w": 3.05,
+      "chg_52w_hi": 31.7,
+      "chg_ytd": 30.22
     },
     {
       "ticker": "^TNX",
       "tenor": "10Y",
       "name": "10Y Treasury",
-      "yield_pct": 5.01,
-      "chg_1d_bps": 0.1,
-      "chg_1w": 3.55,
-      "chg_52w_hi": 21.16,
-      "chg_ytd": 19.68
+      "yield_pct": 5.03,
+      "chg_1d_bps": 1.7,
+      "chg_1w": 2.72,
+      "chg_52w_hi": 21.57,
+      "chg_ytd": 20.09
     },
     {
       "ticker": "^TYX",
       "tenor": "30Y",
       "name": "30Y Treasury",
-      "yield_pct": 5.41,
-      "chg_1d_bps": 1.1,
-      "chg_1w": 3.19,
-      "chg_52w_hi": 12.76,
-      "chg_ytd": 11.23
+      "yield_pct": 5.43,
+      "chg_1d_bps": 1.6,
+      "chg_1w": 2.42,
+      "chg_52w_hi": 12.57,
+      "chg_ytd": 11.55
     }
   ],
   "global_indices": [
     {
       "ticker": "^FTSE",
       "name": "FTSE 100",
-      "price": 10753.5,
-      "chg_1d": 0.64,
-      "chg_1w": -0.04,
-      "chg_52w_hi": 8.94,
-      "chg_ytd": 8.06,
+      "price": 10907.4004,
+      "chg_1d": 0.97,
+      "chg_1w": 3.91,
+      "chg_52w_hi": 10.55,
+      "chg_ytd": 9.61,
       "spark": [
-        -1.42,
-        -1.02,
         0.95,
-        0.84
+        0.84,
+        0.64,
+        0.45
       ]
     },
     {
       "ticker": "^GDAXI",
       "name": "DAX",
-      "price": 25786.9707,
-      "chg_1d": 1.26,
-      "chg_1w": 1.69,
-      "chg_52w_hi": 5.9,
-      "chg_ytd": 5.08,
+      "price": 26305.6191,
+      "chg_1d": 1.41,
+      "chg_1w": 5.97,
+      "chg_52w_hi": 8.03,
+      "chg_ytd": 7.2,
       "spark": [
-        -0.85,
-        -1.27,
         1.42,
-        1.15
+        1.15,
+        1.26,
+        0.59
       ]
     },
     {
       "ticker": "^FCHI",
       "name": "CAC 40",
-      "price": 8221.5596,
-      "chg_1d": 0.82,
-      "chg_1w": 0.07,
-      "chg_52w_hi": 1.46,
-      "chg_ytd": 0.32,
+      "price": 8355.6797,
+      "chg_1d": 1.07,
+      "chg_1w": 4.28,
+      "chg_52w_hi": 3.0,
+      "chg_ytd": 1.96,
       "spark": [
-        -1.12,
-        -1.37,
         0.77,
-        0.99
+        0.99,
+        0.82,
+        0.55
       ]
     },
     {
       "ticker": "^N225",
       "name": "Nikkei 225",
-      "price": 60455.5703,
-      "chg_1d": -1.6,
-      "chg_1w": 3.88,
-      "chg_52w_hi": 20.08,
-      "chg_ytd": 16.64,
+      "price": 60513.5117,
+      "chg_1d": 0.53,
+      "chg_1w": 1.25,
+      "chg_52w_hi": 20.05,
+      "chg_ytd": 16.75,
       "spark": [
-        -0.28,
-        2.99,
         1.2,
-        1.58
+        1.58,
+        -0.69,
+        -1.34
       ]
     },
     {
       "ticker": "^HSI",
       "name": "Hang Seng",
-      "price": 22769.3203,
-      "chg_1d": 2.5,
-      "chg_1w": 2.91,
-      "chg_52w_hi": -11.81,
-      "chg_ytd": -13.55,
+      "price": 22577.6797,
+      "chg_1d": -0.07,
+      "chg_1w": 3.22,
+      "chg_52w_hi": -11.93,
+      "chg_ytd": -14.28,
       "spark": [
-        -0.77,
-        -0.38,
         0.61,
-        0.95
+        0.95,
+        0.07,
+        1.63
       ]
     },
     {
       "ticker": "^AXJO",
       "name": "ASX 200",
-      "price": 8956.7998,
-      "chg_1d": 0.92,
-      "chg_1w": 1.34,
-      "chg_52w_hi": 2.22,
-      "chg_ytd": 2.62,
+      "price": 9031.0996,
+      "chg_1d": 0.7,
+      "chg_1w": 3.52,
+      "chg_52w_hi": 3.5,
+      "chg_ytd": 3.48,
       "spark": [
-        -1.32,
-        0.03,
         0.73,
-        0.99
+        0.99,
+        0.17,
+        0.88
       ]
     },
     {
       "ticker": "^KS11",
       "name": "KOSPI",
-      "price": 5207.2598,
-      "chg_1d": -1.57,
-      "chg_1w": 3.94,
-      "chg_52w_hi": 26.74,
-      "chg_ytd": 20.83,
+      "price": 5259.3701,
+      "chg_1d": 0.69,
+      "chg_1w": 2.05,
+      "chg_52w_hi": 27.36,
+      "chg_ytd": 22.04,
       "spark": [
-        0.59,
-        2.26,
         -0.06,
-        2.72
+        2.72,
+        -2.21,
+        0.97
       ]
     }
   ],
   "sectors": [
     {
-      "ticker": "XLK",
-      "name": "Technology",
-      "price": 168.59,
-      "chg_1d": 0.34,
-      "chg_1w": 10.22,
-      "chg_52w_hi": 15.83,
-      "chg_ytd": 17.43,
+      "ticker": "XLE",
+      "name": "Energy",
+      "price": 61.54,
+      "chg_1d": 0.15,
+      "chg_1w": 8.32,
+      "chg_52w_hi": 42.94,
+      "chg_ytd": 38.4,
       "spark": [
-        -0.78,
-        2.99,
-        5.71,
-        1.69
+        2.62,
+        2.32,
+        1.51,
+        1.49
       ]
     },
     {
       "ticker": "XLC",
       "name": "Comm. Services",
-      "price": 115.23,
-      "chg_1d": 1.42,
-      "chg_1w": 6.21,
-      "chg_52w_hi": -1.21,
-      "chg_ytd": -0.21,
+      "price": 116.23,
+      "chg_1d": 0.87,
+      "chg_1w": 7.96,
+      "chg_52w_hi": -0.25,
+      "chg_ytd": 0.66,
       "spark": [
-        -0.77,
         0.73,
         2.13,
-        2.58
+        2.58,
+        1.42
       ]
     },
     {
-      "ticker": "XLE",
-      "name": "Energy",
-      "price": 60.55,
-      "chg_1d": 1.51,
-      "chg_1w": 4.59,
-      "chg_52w_hi": 40.1,
-      "chg_ytd": 36.17,
+      "ticker": "XLK",
+      "name": "Technology",
+      "price": 166.81,
+      "chg_1d": 1.26,
+      "chg_1w": 6.72,
+      "chg_52w_hi": 14.42,
+      "chg_ytd": 16.19,
       "spark": [
-        -2.26,
-        0.4,
-        2.62,
-        2.32
+        5.71,
+        1.69,
+        0.34,
+        -2.28
       ]
     },
     {
       "ticker": "XLI",
       "name": "Industrials",
-      "price": 166.75,
-      "chg_1d": 0.79,
-      "chg_1w": 3.18,
-      "chg_52w_hi": 7.07,
-      "chg_ytd": 6.74,
+      "price": 168.57,
+      "chg_1d": 1.28,
+      "chg_1w": 5.62,
+      "chg_52w_hi": 8.44,
+      "chg_ytd": 7.91,
       "spark": [
-        -1.83,
-        0.58,
         2.2,
-        1.43
+        1.43,
+        0.79,
+        -0.19
       ]
     },
     {
       "ticker": "XLF",
       "name": "Financials",
-      "price": 54.95,
-      "chg_1d": 0.46,
-      "chg_1w": 2.8,
-      "chg_52w_hi": 0.2,
-      "chg_ytd": 1.65,
+      "price": 55.52,
+      "chg_1d": 0.49,
+      "chg_1w": 4.83,
+      "chg_52w_hi": 1.43,
+      "chg_ytd": 2.71,
       "spark": [
-        -1.58,
-        0.68,
         2.03,
-        1.22
-      ]
-    },
-    {
-      "ticker": "XLU",
-      "name": "Utilities",
-      "price": 42.84,
-      "chg_1d": 0.52,
-      "chg_1w": 2.47,
-      "chg_52w_hi": 3.0,
-      "chg_ytd": 2.12,
-      "spark": [
-        -0.62,
-        0.17,
-        1.81,
-        0.59
+        1.22,
+        0.46,
+        0.55
       ]
     },
     {
       "ticker": "XLY",
       "name": "Consumer Disc.",
-      "price": 117.54,
-      "chg_1d": 0.12,
-      "chg_1w": 2.06,
-      "chg_52w_hi": -3.3,
-      "chg_ytd": 0.16,
+      "price": 118.39,
+      "chg_1d": 0.26,
+      "chg_1w": 4.71,
+      "chg_52w_hi": -2.17,
+      "chg_ytd": 0.89,
       "spark": [
-        -1.53,
-        -0.29,
         1.79,
-        2.0
+        2.0,
+        0.12,
+        0.46
       ]
     },
     {
-      "ticker": "XLRE",
-      "name": "Real Estate",
-      "price": 43.94,
-      "chg_1d": 0.15,
-      "chg_1w": 1.9,
-      "chg_52w_hi": 12.36,
-      "chg_ytd": 12.52,
+      "ticker": "XLU",
+      "name": "Utilities",
+      "price": 43.35,
+      "chg_1d": 0.6,
+      "chg_1w": 4.16,
+      "chg_52w_hi": 4.3,
+      "chg_ytd": 3.33,
       "spark": [
-        -0.07,
-        0.57,
-        1.03,
-        0.2
+        1.81,
+        0.59,
+        0.52,
+        0.58
       ]
     },
     {
       "ticker": "XLB",
       "name": "Materials",
-      "price": 48.85,
-      "chg_1d": 0.6,
-      "chg_1w": 0.31,
-      "chg_52w_hi": 8.83,
-      "chg_ytd": 8.17,
+      "price": 49.31,
+      "chg_1d": 0.86,
+      "chg_1w": 3.71,
+      "chg_52w_hi": 9.21,
+      "chg_ytd": 9.18,
       "spark": [
-        -2.24,
-        -0.12,
         1.11,
-        1.01
+        1.01,
+        0.6,
+        0.08
+      ]
+    },
+    {
+      "ticker": "XLRE",
+      "name": "Real Estate",
+      "price": 44.24,
+      "chg_1d": 0.68,
+      "chg_1w": 2.67,
+      "chg_52w_hi": 12.9,
+      "chg_ytd": 13.29,
+      "spark": [
+        0.57,
+        1.03,
+        0.2,
+        0.15
       ]
     },
     {
       "ticker": "XLV",
       "name": "Health Care",
-      "price": 178.06,
-      "chg_1d": 0.41,
-      "chg_1w": 0.21,
-      "chg_52w_hi": 16.17,
-      "chg_ytd": 16.39,
+      "price": 179.76,
+      "chg_1d": 0.68,
+      "chg_1w": 2.35,
+      "chg_52w_hi": 17.09,
+      "chg_ytd": 17.5,
       "spark": [
-        -1.41,
-        0.26,
         0.83,
-        0.13
+        0.13,
+        0.41,
+        0.27
       ]
     },
     {
       "ticker": "XLP",
       "name": "Consumer Staples",
-      "price": 87.26,
-      "chg_1d": -1.12,
-      "chg_1w": -1.02,
-      "chg_52w_hi": 15.0,
-      "chg_ytd": 15.64,
+      "price": 88.37,
+      "chg_1d": 0.47,
+      "chg_1w": 1.76,
+      "chg_52w_hi": 16.3,
+      "chg_ytd": 17.11,
       "spark": [
-        -1.29,
-        -0.2,
         0.34,
-        1.27
+        1.27,
+        -1.12,
+        0.8
       ]
     }
   ],
@@ -599,166 +599,166 @@
     {
       "ticker": "SPY",
       "name": "S&P 500",
-      "price": 731.48,
-      "chg_1d": 0.56,
-      "chg_1w": 5.22,
-      "chg_52w_hi": 7.13,
-      "chg_ytd": 8.26,
+      "price": 734.44,
+      "chg_1d": 0.79,
+      "chg_1w": 5.84,
+      "chg_52w_hi": 7.57,
+      "chg_ytd": 8.7,
       "spark": [
-        -1.27,
-        1.1,
         3.3,
-        1.48
+        1.48,
+        0.56,
+        -0.38
       ]
     },
     {
       "ticker": "QQQ",
       "name": "Nasdaq 100",
-      "price": 677.99,
-      "chg_1d": 0.19,
-      "chg_1w": 7.5,
-      "chg_52w_hi": 9.22,
-      "chg_ytd": 11.15,
+      "price": 677.26,
+      "chg_1d": 1.21,
+      "chg_1w": 6.18,
+      "chg_52w_hi": 9.11,
+      "chg_ytd": 11.03,
       "spark": [
-        -0.83,
-        1.98,
         4.45,
-        1.57
+        1.57,
+        0.19,
+        -1.3
       ]
     },
     {
       "ticker": "IWM",
       "name": "Russell 2000",
-      "price": 267.59,
-      "chg_1d": 0.29,
-      "chg_1w": 2.97,
-      "chg_52w_hi": 7.04,
-      "chg_ytd": 8.73,
+      "price": 266.77,
+      "chg_1d": 0.45,
+      "chg_1w": 3.18,
+      "chg_52w_hi": 7.26,
+      "chg_ytd": 8.4,
       "spark": [
-        -1.27,
-        0.77,
         2.47,
-        0.71
+        0.71,
+        0.29,
+        -0.75
       ]
     },
     {
       "ticker": "DIA",
       "name": "Dow Jones",
-      "price": 497.38,
-      "chg_1d": 0.41,
-      "chg_1w": 2.73,
-      "chg_52w_hi": 3.62,
-      "chg_ytd": 4.35,
+      "price": 500.17,
+      "chg_1d": 0.61,
+      "chg_1w": 4.57,
+      "chg_52w_hi": 4.2,
+      "chg_ytd": 4.93,
       "spark": [
-        -1.6,
-        0.39,
         2.25,
-        1.28
+        1.28,
+        0.41,
+        -0.05
       ]
     },
     {
       "ticker": "GLD",
       "name": "Gold",
-      "price": 331.29,
-      "chg_1d": -0.81,
-      "chg_1w": -1.21,
-      "chg_52w_hi": -19.58,
-      "chg_ytd": -16.82,
+      "price": 331.31,
+      "chg_1d": 0.49,
+      "chg_1w": -1.13,
+      "chg_52w_hi": -20.5,
+      "chg_ytd": -16.81,
       "spark": [
-        1.12,
-        -1.19,
         1.22,
-        -1.53
+        -1.53,
+        -0.81,
+        -0.49
       ]
     },
     {
       "ticker": "SLV",
       "name": "Silver",
-      "price": 37.9,
-      "chg_1d": -1.58,
-      "chg_1w": 0.4,
-      "chg_52w_hi": -41.89,
-      "chg_ytd": -42.36,
+      "price": 37.86,
+      "chg_1d": 1.18,
+      "chg_1w": -1.02,
+      "chg_52w_hi": -46.77,
+      "chg_ytd": -42.42,
       "spark": [
-        2.2,
-        -0.86,
         2.72,
-        -1.99
+        -1.99,
+        -1.58,
+        -1.27
       ]
     },
     {
       "ticker": "TLT",
       "name": "20Y Treasuries",
-      "price": 79.98,
-      "chg_1d": -0.45,
-      "chg_1w": -2.47,
-      "chg_52w_hi": -4.82,
-      "chg_ytd": -3.72,
+      "price": 79.89,
+      "chg_1d": 0.01,
+      "chg_1w": -1.75,
+      "chg_52w_hi": -4.61,
+      "chg_ytd": -3.83,
       "spark": [
-        -0.01,
-        -0.84,
         -1.3,
-        0.11
+        0.11,
+        -0.45,
+        -0.13
       ]
     },
     {
       "ticker": "HYG",
       "name": "High Yield Corp",
-      "price": 76.16,
-      "chg_1d": 0.16,
-      "chg_1w": 0.63,
-      "chg_52w_hi": 0.31,
-      "chg_ytd": 0.27,
+      "price": 76.2,
+      "chg_1d": 0.11,
+      "chg_1w": 0.71,
+      "chg_52w_hi": 0.41,
+      "chg_ytd": 0.33,
       "spark": [
-        -0.04,
-        0.01,
         0.24,
-        0.27
+        0.27,
+        0.16,
+        -0.05
       ]
     },
     {
       "ticker": "LQD",
       "name": "Investment Grade",
-      "price": 102.97,
-      "chg_1d": -0.22,
-      "chg_1w": -0.55,
-      "chg_52w_hi": -2.39,
-      "chg_ytd": -1.95,
+      "price": 103.03,
+      "chg_1d": 0.11,
+      "chg_1w": -0.15,
+      "chg_52w_hi": -2.32,
+      "chg_ytd": -1.89,
       "spark": [
-        0.07,
-        -0.4,
         -0.19,
-        0.2
+        0.2,
+        -0.22,
+        -0.05
       ]
     },
     {
       "ticker": "VNQ",
       "name": "Real Estate",
-      "price": 95.44,
-      "chg_1d": 0.29,
-      "chg_1w": 1.49,
-      "chg_52w_hi": 11.51,
-      "chg_ytd": 11.81,
+      "price": 96.93,
+      "chg_1d": 0.91,
+      "chg_1w": 3.06,
+      "chg_52w_hi": 13.12,
+      "chg_ytd": 13.56,
       "spark": [
-        -0.21,
-        0.23,
         1.13,
-        0.05
+        0.05,
+        0.29,
+        0.65
       ]
     },
     {
       "ticker": "USO",
       "name": "Oil Fund",
-      "price": 137.94,
-      "chg_1d": 0.97,
-      "chg_1w": 6.46,
-      "chg_52w_hi": 96.5,
-      "chg_ytd": 100.03,
+      "price": 137.47,
+      "chg_1d": -3.59,
+      "chg_1w": 3.88,
+      "chg_52w_hi": 100.74,
+      "chg_ytd": 99.35,
       "spark": [
-        -1.68,
-        3.89,
         2.78,
-        0.44
+        0.44,
+        0.97,
+        3.37
       ]
     }
   ],
@@ -766,196 +766,196 @@
     {
       "ticker": "BTC-USD",
       "name": "Bitcoin",
-      "price": 46745.3398,
-      "chg_1d": 3.91,
-      "chg_1w": 4.41,
-      "chg_52w_hi": -46.65,
-      "chg_ytd": -47.32,
+      "price": 47115.8594,
+      "chg_1d": -1.81,
+      "chg_1w": 3.09,
+      "chg_52w_hi": -45.99,
+      "chg_ytd": -46.9,
       "spark": [
-        2.08,
         2.94,
         -1.36,
-        -3.06
+        -3.06,
+        6.67
       ]
     },
     {
       "ticker": "ETH-USD",
       "name": "Ethereum",
-      "price": 1506.9399,
-      "chg_1d": 1.43,
-      "chg_1w": 5.0,
-      "chg_52w_hi": -48.84,
-      "chg_ytd": -49.78,
+      "price": 1528.99,
+      "chg_1d": -1.04,
+      "chg_1w": 0.94,
+      "chg_52w_hi": -47.34,
+      "chg_ytd": -49.04,
       "spark": [
-        5.54,
         3.21,
         -1.48,
-        -3.54
+        -3.54,
+        3.99
       ]
     }
   ],
   "country_etfs": [
     {
-      "ticker": "EWZ",
-      "name": "Brazil",
-      "price": 30.13,
-      "chg_1d": 1.52,
-      "chg_1w": 4.4,
-      "chg_52w_hi": -0.02,
-      "chg_ytd": -2.37,
+      "ticker": "EWA",
+      "name": "Australia",
+      "price": 26.99,
+      "chg_1d": 1.24,
+      "chg_1w": 5.43,
+      "chg_52w_hi": 4.49,
+      "chg_ytd": 5.32,
       "spark": [
-        -0.52,
-        0.24,
-        2.85,
-        0.27
+        1.68,
+        0.54,
+        1.18,
+        0.68
       ]
     },
     {
       "ticker": "EWJ",
       "name": "Japan",
-      "price": 89.44,
-      "chg_1d": 0.91,
-      "chg_1w": 3.99,
-      "chg_52w_hi": 11.47,
-      "chg_ytd": 11.02,
+      "price": 89.84,
+      "chg_1d": 0.42,
+      "chg_1w": 5.17,
+      "chg_52w_hi": 12.01,
+      "chg_ytd": 11.51,
       "spark": [
-        -1.18,
-        0.49,
         3.45,
-        0.29
-      ]
-    },
-    {
-      "ticker": "EWY",
-      "name": "South Korea",
-      "price": 127.41,
-      "chg_1d": 1.62,
-      "chg_1w": 3.26,
-      "chg_52w_hi": 52.24,
-      "chg_ytd": 40.89,
-      "spark": [
-        -3.3,
-        3.53,
-        4.25,
-        -2.64
+        0.29,
+        0.91,
+        0.02
       ]
     },
     {
       "ticker": "EWG",
       "name": "Germany",
-      "price": 39.96,
-      "chg_1d": 1.52,
-      "chg_1w": 1.99,
-      "chg_52w_hi": -4.25,
-      "chg_ytd": -4.23,
+      "price": 40.69,
+      "chg_1d": 0.97,
+      "chg_1w": 5.14,
+      "chg_52w_hi": -2.68,
+      "chg_ytd": -2.48,
       "spark": [
-        -0.87,
-        -0.36,
         1.4,
-        0.31
+        0.31,
+        1.52,
+        0.85
       ]
     },
     {
-      "ticker": "EWC",
-      "name": "Canada",
-      "price": 56.96,
-      "chg_1d": 0.74,
-      "chg_1w": 1.99,
-      "chg_52w_hi": 5.66,
-      "chg_ytd": 6.46,
+      "ticker": "EWZ",
+      "name": "Brazil",
+      "price": 30.23,
+      "chg_1d": 0.97,
+      "chg_1w": 5.04,
+      "chg_52w_hi": -0.25,
+      "chg_ytd": -2.04,
       "spark": [
-        -0.39,
-        -0.34,
-        1.12,
-        0.86
+        2.85,
+        0.27,
+        1.52,
+        -0.63
       ]
     },
     {
       "ticker": "FXI",
       "name": "China",
-      "price": 30.89,
-      "chg_1d": 0.95,
-      "chg_1w": 1.34,
-      "chg_52w_hi": -17.74,
-      "chg_ytd": -20.36,
+      "price": 31.52,
+      "chg_1d": 1.03,
+      "chg_1w": 4.27,
+      "chg_52w_hi": -16.88,
+      "chg_ytd": -18.74,
       "spark": [
-        -0.73,
-        -0.1,
         0.66,
-        0.56
-      ]
-    },
-    {
-      "ticker": "EWA",
-      "name": "Australia",
-      "price": 26.48,
-      "chg_1d": 1.18,
-      "chg_1w": 0.76,
-      "chg_52w_hi": 2.83,
-      "chg_ytd": 3.33,
-      "spark": [
-        -1.26,
-        -1.35,
-        1.68,
-        0.54
-      ]
-    },
-    {
-      "ticker": "EWQ",
-      "name": "France",
-      "price": 41.69,
-      "chg_1d": 1.58,
-      "chg_1w": 0.49,
-      "chg_52w_hi": -4.45,
-      "chg_ytd": -5.15,
-      "spark": [
-        -1.22,
-        -0.95,
-        0.84,
-        0.27
+        0.56,
+        0.95,
+        1.0
       ]
     },
     {
       "ticker": "EWU",
       "name": "United Kingdom",
-      "price": 45.32,
-      "chg_1d": 0.94,
-      "chg_1w": -0.2,
-      "chg_52w_hi": 5.51,
-      "chg_ytd": 4.6,
+      "price": 46.11,
+      "chg_1d": 0.96,
+      "chg_1w": 4.23,
+      "chg_52w_hi": 6.96,
+      "chg_ytd": 6.43,
       "spark": [
-        -1.52,
-        -1.07,
         1.22,
-        0.27
+        0.27,
+        0.94,
+        0.77
+      ]
+    },
+    {
+      "ticker": "EWQ",
+      "name": "France",
+      "price": 42.24,
+      "chg_1d": 0.62,
+      "chg_1w": 4.07,
+      "chg_52w_hi": -3.62,
+      "chg_ytd": -3.9,
+      "spark": [
+        0.84,
+        0.27,
+        1.58,
+        0.7
+      ]
+    },
+    {
+      "ticker": "EWC",
+      "name": "Canada",
+      "price": 57.69,
+      "chg_1d": 0.89,
+      "chg_1w": 4.06,
+      "chg_52w_hi": 6.62,
+      "chg_ytd": 7.82,
+      "spark": [
+        1.12,
+        0.86,
+        0.74,
+        0.39
+      ]
+    },
+    {
+      "ticker": "EWY",
+      "name": "South Korea",
+      "price": 127.34,
+      "chg_1d": 2.19,
+      "chg_1w": 3.08,
+      "chg_52w_hi": 50.18,
+      "chg_ytd": 40.81,
+      "spark": [
+        4.25,
+        -2.64,
+        1.62,
+        -2.2
       ]
     },
     {
       "ticker": "INDA",
       "name": "India",
-      "price": 52.64,
-      "chg_1d": -0.53,
-      "chg_1w": -1.24,
-      "chg_52w_hi": -2.54,
-      "chg_ytd": -3.52,
+      "price": 52.29,
+      "chg_1d": -0.66,
+      "chg_1w": -1.77,
+      "chg_52w_hi": -2.88,
+      "chg_ytd": -4.16,
       "spark": [
-        -0.13,
         -0.81,
         0.4,
-        -0.17
+        -0.17,
+        -0.53
       ]
     }
   ],
   "breadth": {
-    "pct_above_ma50": 48.6,
-    "pct_above_ma200": 56.8,
-    "new_52w_highs": 22,
-    "new_52w_lows": 4,
+    "pct_above_ma50": 51.0,
+    "pct_above_ma200": 59.0,
+    "new_52w_highs": 24,
+    "new_52w_lows": 2,
     "total_stocks": 500
   },
   "fear_greed": {
-    "score": 44.1,
-    "rating": "Fear",
-    "previous_close": 40.1
+    "score": 48.7,
+    "rating": "Neutral",
+    "previous_close": 44.1
   }
 }
