@@ -151,6 +151,9 @@
   .live-badge.offline { border-color:var(--muted); color:var(--muted); }
   .live-dot { width:5px; height:5px; border-radius:50%; background:currentColor; animation:blink 1.4s ease infinite; }
   .price-updated { animation:flash 0.6s ease; }
+  .lv-on::before { content:'●'; color:var(--green); font-size:7px; margin-right:3px; vertical-align:middle; }
+  .lv-st { display:block; font-size:10px; white-space:nowrap; }
+  .lv-st:empty { display:none; }
   @keyframes flash { 0%{background:rgba(0,230,118,0.15)} 100%{background:transparent} }
   #live-status-bar { display:flex; align-items:center; gap:12px; padding:6px 24px; background:var(--bg2); border-bottom:1px solid var(--border); font-size:10px; color:var(--muted); }
   #finnhub-key-wrap { display:flex; align-items:center; gap:8px; margin-left:auto; }
@@ -433,6 +436,7 @@
   <span id="live-badge" class="live-badge offline"><span class="live-dot"></span>LIVE PRICES</span>
   <span id="live-status-text" style="color:var(--muted)">Enter your Finnhub API key to enable live quotes →</span>
   <span id="live-next-refresh" style="color:var(--muted)"></span>
+  <span id="live-ws" style="color:var(--muted)"></span>
   <div id="finnhub-key-wrap">
     <span style="letter-spacing:0.1em;text-transform:uppercase;font-size:9px">Finnhub Key</span>
     <input class="key-input" id="finnhub-key-input" type="password" placeholder="pk_xxxxxxxxxxxxxxxx" />
@@ -1818,6 +1822,7 @@ async function liveRefresh(apiKey) {
 
     liveQuotes = await fetchAllQuotes(apiKey);
     applyLiveQuotes();
+    Object.entries(liveQuotes).forEach(([tk, q]) => lvFeed(tk, q.c, (q.t || 0) * 1000));
 
     const count = Object.keys(liveQuotes).length;
     const timeStr = new Date().toLocaleTimeString('en-NL', { timeZone: 'Europe/Amsterdam', hour:'2-digit', minute:'2-digit', second:'2-digit' });
@@ -1890,7 +1895,113 @@ function activateLive(apiKey) {
   $('live-status-text').textContent = 'Connecting to Finnhub...';
   $('finnhub-key-input').value = apiKey;
   liveRefresh(apiKey);
+  lvStart(apiKey);
 }
+
+// ── v7.19 live stream (Finnhub WebSocket) for 05b and the watchlist ──
+// Free tier: real-time trades for at most 50 symbols. Watchlist first, then the open 05b tab, then the other tabs.
+// Cells carry data-lv="TK" data-f="px|dp|st|zn|vs" plus their EOD reference; lvPaint() recomputes them from the
+// last trade. Volume stays EOD: the stream only sees trades since the page opened, not since the open.
+const LV_MAX = 50;
+let lvWs = null, lvKey = null, lvSubs = new Set(), lvWant = [], lvRetry = 5000, lvTimer = null, lvMsg = '';
+const lvLast = {};   // ticker -> { p, t (ms) }
+function lvStatus(txt) { if (txt != null) lvMsg = txt; const el = $('live-ws'); if (el) el.textContent = lvMsg; }
+function lvStart(key) {
+  lvKey = key;
+  if (lvWs) { try { lvWs.onclose = null; lvWs.close(); } catch (e) {} }
+  lvSubs = new Set(); lvStatus('· stream: verbinden…');
+  let ws;
+  try { ws = new WebSocket('wss://ws.finnhub.io?token=' + encodeURIComponent(key)); } catch (e) { lvStatus('· stream: niet beschikbaar'); return; }
+  lvWs = ws;
+  ws.onopen = () => { lvRetry = 5000; lvSync(); };
+  ws.onmessage = ev => {
+    let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+    if (m.type === 'trade') (m.data || []).forEach(d => lvFeed(d.s, d.p, d.t));
+    else if (m.type === 'error') lvStatus('· stream: ' + (m.msg || 'fout'));
+  };
+  ws.onclose = () => {
+    if (lvWs !== ws) return;
+    lvWs = null; lvSubs = new Set(); lvStatus('· stream: offline, opnieuw over ' + Math.round(lvRetry / 1000) + ' s');
+    clearTimeout(lvTimer); lvTimer = setTimeout(() => { if (lvKey) lvStart(lvKey); }, lvRetry);
+    lvRetry = Math.min(lvRetry * 2, 300000);
+  };
+}
+function lvWanted() {
+  const out = [], add = tk => { if (tk && !out.includes(tk)) out.push(tk); };
+  wlList.forEach(e => add(e.ticker));
+  const L = (suData && suData.lists) || {};
+  ((L[SU_LIST[suMode]]) || []).forEach(r => add(r.ticker));
+  ['pb', 'ur', 'bo', 'gu', 'rh'].forEach(m => ((L[SU_LIST[m]]) || []).forEach(r => add(r.ticker)));
+  return out;
+}
+function lvSync() {
+  lvWant = lvWanted();
+  if (!lvWs || lvWs.readyState !== 1) return;
+  const want = new Set(lvWant.slice(0, LV_MAX));
+  lvSubs.forEach(tk => { if (!want.has(tk)) { lvWs.send(JSON.stringify({ type: 'unsubscribe', symbol: tk })); lvSubs.delete(tk); } });
+  want.forEach(tk => { if (!lvSubs.has(tk)) { lvWs.send(JSON.stringify({ type: 'subscribe', symbol: tk })); lvSubs.add(tk); } });
+  lvStatus('· stream: ' + lvSubs.size + ' tickers real-time' + (lvWant.length > LV_MAX ? ' (' + LV_MAX + ' van ' + lvWant.length + ', gratis limiet)' : ''));
+}
+let lvDirty = new Set(), lvPaintTimer = null;
+function lvFeed(tk, p, t) {
+  if (!tk || !(p > 0)) return;
+  const o = lvLast[tk];
+  if (o && t < o.t) return;
+  lvLast[tk] = { p, t };
+  lvDirty.add(tk);
+  if (!lvPaintTimer) lvPaintTimer = setTimeout(() => { lvPaintTimer = null; const d = lvDirty; lvDirty = new Set(); d.forEach(tk => lvPaint(tk, true)); }, 1000);
+}
+const lvNum = v => v === '' || v == null ? null : Number(v);
+function lvPaint(tk, flash) {
+  const q = lvLast[tk]; if (!q) return;
+  const p = q.p, when = new Date(q.t).toLocaleTimeString('nl-NL', { timeZone: 'Europe/Amsterdam', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  document.querySelectorAll(`[data-lv="${tk}"]`).forEach(el => {
+    const f = el.dataset.f, c0 = lvNum(el.dataset.c0);
+    let html = null;
+    if (f === 'px') {
+      html = '$' + fmtPrice(p);
+      el.classList.add('lv-on'); el.title = 'live · laatste trade ' + when + ' · slot ' + (c0 == null ? '?' : '$' + fmtPrice(c0));
+    } else if (f === 'dp') {
+      const pc = (liveQuotes[tk] && liveQuotes[tk].pc) || c0;
+      if (pc) html = pct((p / pc - 1) * 100);
+    } else if (f === 'zn') {
+      const z0 = lvNum(el.dataset.z0), a = lvNum(el.dataset.atr);
+      if (z0 != null && a && c0) html = el.dataset.ext ? lvExt(z0 + (p - c0) / a) : zoneCell({ bdg: { zone: z0 + (p - c0) / a } });
+    } else if (f === 'vs') {
+      const ref = lvNum(el.dataset.ref);
+      if (ref) html = pct((p / ref - 1) * 100, 1);
+    } else if (f === 'st') {
+      html = lvStLine(p, lvNum(el.dataset.e), lvNum(el.dataset.s));
+    }
+    if (html != null && el.innerHTML !== html) {
+      el.innerHTML = html;
+      if (flash) { el.classList.remove('price-updated'); void el.offsetWidth; el.classList.add('price-updated'); }
+    }
+  });
+}
+function lvPaintAll() { Object.keys(lvLast).forEach(tk => lvPaint(tk, false)); }
+function lvAfterRender() { lvSync(); lvPaintAll(); }
+// status line under the price: live position against the plan (entry and stop from dcPlan / the screener plan)
+function lvStLine(p, e, s) {
+  if (!e) return '';
+  if (s != null && p <= s) return `<span style="color:var(--red);font-weight:700" title="live koers op of onder de stop $${fmtPrice(s)}">✗ stop</span>`;
+  if (p < e) return `<span style="color:var(--muted)" title="live koers onder de plan-entry $${fmtPrice(e)}">${((e / p - 1) * 100).toFixed(1).replace('.', ',')}% tot entry</span>`;
+  const r = s != null && e > s ? (p - e) / (e - s) : null;
+  return `<span style="color:var(--green);font-weight:600" title="live koers boven de plan-entry $${fmtPrice(e)}${s != null ? ' · stop $' + fmtPrice(s) : ''}">✓ entry${r == null ? '' : ' ' + (r >= 0 ? '+' : '') + r.toFixed(1).replace('.', ',') + 'R'}</span>`;
+}
+function lvExt(v) {
+  // same thresholds as fetch_swing.py (EXT_CAUTION 10, EXT_REDUCE 15)
+  const cls = 'ext-' + (v > 15 ? 'reduce' : v > 10 ? 'caution' : 'ok');
+  return `<span class="${cls}">${(v > 0 ? '+' : '') + v.toFixed(1)}</span>`;
+}
+// markup helpers for the render functions
+const lvA = (tk, f, extra) => `data-lv="${tk}" data-f="${f}"` + Object.entries(extra || {}).map(([k, v]) => v == null ? '' : ` data-${k}="${v}"`).join('');
+function lvPxCells(r, plan) {
+  const st = plan && plan.entry ? `<span class="lv-st" ${lvA(r.ticker, 'st', { e: plan.entry, s: plan.stop })}></span>` : '';
+  return `<td><span ${lvA(r.ticker, 'px', { c0: r.price })}>$${fmtPrice(r.price)}</span>${st}</td><td><span ${lvA(r.ticker, 'dp', { c0: r.price })}>${pct(r.chg_1d)}</span></td>`;
+}
+const lvZone = r => `<span ${lvA(r.ticker, 'zn', { c0: r.price, z0: r.bdg && r.bdg.zone, atr: r.bdg && r.bdg.atr })}>${zoneCell(r)}</span>`;
+const lvVs = (r, ref, html) => `<span ${lvA(r.ticker, 'vs', { ref })}>${html}</span>`;
 
 
 // ── IBD Market Pulse ──
@@ -2729,7 +2840,7 @@ function wlRefreshUi() {
     a.title = on ? 'staat op je watchlist — klik om te verwijderen' : 'zet ' + a.dataset.wl + ' op je watchlist';
   });
   if (typeof LIVE_TICKERS !== 'undefined') wlList.forEach(e => { if (!LIVE_TICKERS.includes(e.ticker)) LIVE_TICKERS.push(e.ticker); });
-  if (swMode === 'wl') renderSwing(); else wlStatus();
+  if (swMode === 'wl') renderSwing(); else { wlStatus(); lvSync(); }
 }
 
 // ────────────────────────────────────────────────
@@ -3220,64 +3331,65 @@ function renderSetups() {
       const dist = Object.values(r.dist_atr || {}).filter(v => v != null);
       const near = dist.length ? dist.reduce((a, b) => Math.abs(b) < Math.abs(a) ? b : a) : null;
       return `<tr class="nt-row" ${open(r.ticker)}>${tkCell(r)}
-        <td>$${fmtPrice(r.price)}</td><td>${pct(r.chg_1d)}</td><td>${r.rs_rating ?? '—'}</td><td>${rsDelta(r.rs_chg_1m)}</td>
+        ${lvPxCells(r, dcPlan(r, 'pb'))}<td>${r.rs_rating ?? '—'}</td><td>${rsDelta(r.rs_chg_1m)}</td>
         <td>${(r.confluence || []).map(k => `<span class="su-chip">${LAYER[k] || k}</span>`).join('')}</td>
         <td style="font-weight:600">${r.confluence_n ?? '—'}</td>
         <td>${near == null ? '—' : (near > 0 ? '+' : '') + near.toFixed(2)}</td>
         <td>${r.lod_dist == null ? '—' : r.lod_dist + '%'}</td><td>${r.adr_pct == null ? '—' : r.adr_pct.toFixed(1)}</td>
-        <td>${bdgCell(r, 'pb')}</td><td>${zoneCell(r)}</td><td>${planCell(r)}${atrStopLine(r, r.plan_entry_hi)}</td><td>${erCell(r)}</td>${dcCell(r, 'pb')}</tr>` + dcForm(r, 'pb', 15);
+        <td>${bdgCell(r, 'pb')}</td><td>${lvZone(r)}</td><td>${planCell(r)}${atrStopLine(r, r.plan_entry_hi)}</td><td>${erCell(r)}</td>${dcCell(r, 'pb')}</tr>` + dcForm(r, 'pb', 15);
     }).join('');
   } else if (suMode === 'ur') {
     tb.innerHTML = rows.map(r => {
       const u = r.ur || {};
       return `<tr class="nt-row" ${open(r.ticker)}>${tkCell(r)}
-        <td>$${fmtPrice(r.price)}</td><td>${pct(r.chg_1d)}</td>
+        ${lvPxCells(r, dcPlan(r, 'ur'))}
         <td>${urDate(u.date)} <span style="color:var(--muted)">· ${u.age == null ? '?' : u.age}d</span>${u.span === 2 ? ' <span class="sig-tag ur-on" title="tweedaags: dag 1 brak de steun en sloot eronder, dag 2 sloot er weer boven op volume">2D</span>' : ''}</td>
         <td>$${fmtPrice(u.ref)} <span style="color:var(--muted)">· ${u.held == null ? '?' : u.held}d</span></td>
         <td>${u.under_pct == null ? '—' : u.under_pct.toFixed(1) + '%'}</td>
         <td style="color:${u.vol_x >= UR_HOT_VOL && !bdgWeak() ? 'var(--green)' : 'var(--blue)'};font-weight:600" title="${u.vol_x >= UR_HOT_VOL ? (bdgWeak() ? 'volume ≥ 3× · in C/D geen voordeel gemeten' : 'volume ≥ 3×: +0,18R in A/B tegen +0,02R daaronder (T14d)') : 'volume t.o.v. het 20-daags gemiddelde'}">${u.vol_x == null ? '—' : u.vol_x.toFixed(2) + '×'}</td>
         <td>${maPills(r)}</td><td>${r.rs_rating ?? '—'}</td><td>${rsDelta(r.rs_chg_1m)}</td>
-        <td>${bdgCell(r, 'ur')}</td><td>${zoneCell(r)}</td>
+        <td>${bdgCell(r, 'ur')}</td><td>${lvZone(r)}</td>
         <td>${urStopCell(r)}</td><td>${erCell(r)}</td>${dcCell(r, 'ur')}</tr>` + dcForm(r, 'ur', 15);
     }).join('');
   } else if (suMode === 'bo') {
     tb.innerHTML = rows.map(r => {
       const b = r.bo || {};
       return `<tr class="nt-row" ${open(r.ticker)}>${tkCell(r)}
-        <td>$${fmtPrice(r.price)}</td><td>${pct(r.chg_1d)}</td>
+        ${lvPxCells(r, dcPlan(r, 'bo'))}
         <td>${urDate(b.date)} <span style="color:var(--muted)">· ${b.age == null ? '?' : b.age}d</span>${b.retest ? ' <span class="sig-tag on" title="na de breakout raakte de koers de pivot (≤ +2%) en sloot erboven — de entry die in regime A het best deed">RT</span>' : ''}</td>
         <td style="cursor:pointer;border-bottom:1px dotted var(--muted)" onclick="event.stopPropagation(); loadPlan('${r.ticker}', ${r.price}, ${b.pivot})" title="pivot als referentie · klik om in de calculator te laden">$${fmtPrice(b.pivot)}</td>
         <td>+${b.ext_pct ?? '—'}%</td><td style="font-weight:600${b.vol_x >= BO_STAR_VOL && !bdgWeak() ? ';color:var(--green)' : ''}" title="${b.vol_x >= BO_STAR_VOL ? (bdgWeak() ? 'volume ≥ 2,5× · in C/D geen voordeel gemeten' : 'volume ≥ 2,5×: +0,39R in A/B tegen +0,09R daaronder (T14c)') : 'volume op de breakoutdag t.o.v. het 50-daags gemiddelde'}">${b.vol_x == null ? '—' : b.vol_x.toFixed(2) + '×'}</td>
         <td>${b.base_wk ?? '?'} wk · −${b.depth_pct ?? '?'}%</td>
         <td style="color:${(b.base_n || 0) >= 3 ? 'var(--amber)' : 'var(--text)'}" title="${(b.base_n || 0) >= 3 ? 'late base: faalt vaker (O\'Neil, Minervini)' : 'vroege base'}">${b.base_n ?? '—'}</td>
-        <td>${r.rs_rating ?? '—'}</td><td>${bdgCell(r, 'bo')}</td><td>${zoneCell(r)}</td>
-        <td>${pct(b.now_vs_pivot, 1)}</td><td>${erCell(r)}</td>${dcCell(r, 'bo')}</tr>` + dcForm(r, 'bo', 15);
+        <td>${r.rs_rating ?? '—'}</td><td>${bdgCell(r, 'bo')}</td><td>${lvZone(r)}</td>
+        <td>${lvVs(r, b.pivot, pct(b.now_vs_pivot, 1))}</td><td>${erCell(r)}</td>${dcCell(r, 'bo')}</tr>` + dcForm(r, 'bo', 15);
     }).join('');
   } else if (suMode === 'rh') {
     tb.innerHTML = rows.map(r => {
       const h = r.rh || {};
       const tc = h.held == null ? '<span style="color:var(--dim)">—</span>' : `<span style="color:${h.held ? 'var(--green)' : 'var(--red)'};font-weight:600">${h.held ? 'HIELD' : 'BRAK'}</span>`;
       return `<tr class="nt-row" ${open(r.ticker)}>${tkCell(r)}
-        <td>$${fmtPrice(r.price)}</td><td>${pct(r.chg_1d)}</td><td style="font-weight:600">${r.rs_rating ?? '—'}</td><td>${rsDelta(r.rs_chg_1m)}</td>
+        ${lvPxCells(r)}<td style="font-weight:600">${r.rs_rating ?? '—'}</td><td>${rsDelta(r.rs_chg_1m)}</td>
         <td>${pct(r.off_52w_high, 1)}</td>
         <td>${h.ref_low == null ? '—' : '$' + fmtPrice(h.ref_low)}</td><td>${h.test_low == null ? '—' : '$' + fmtPrice(h.test_low)}</td>
-        <td>${tc}</td><td>${h.vs_ref_pct == null ? '—' : pct(h.vs_ref_pct, 1)}</td>
-        <td>${bdgCell(r, 'rh')}</td><td>${zoneCell(r)}</td><td>${erCell(r)}</td>${dcCell(r, 'rh')}</tr>` + dcForm(r, 'rh', 14);
+        <td>${tc}</td><td>${h.vs_ref_pct == null ? '—' : lvVs(r, h.ref_low, pct(h.vs_ref_pct, 1))}</td>
+        <td>${bdgCell(r, 'rh')}</td><td>${lvZone(r)}</td><td>${erCell(r)}</td>${dcCell(r, 'rh')}</tr>` + dcForm(r, 'rh', 14);
     }).join('');
   } else {
     tb.innerHTML = rows.map(r => {
       const g = r.gu || {};
       return `<tr class="nt-row" ${open(r.ticker)}>${tkCell(r)}
-        <td>$${fmtPrice(r.price)}</td><td>${pct(r.chg_1d)}</td>
+        ${lvPxCells(r, dcPlan(r, 'gu'))}
         <td>${urDate(g.date)} <span style="color:var(--muted)">· ${g.age == null ? '?' : g.age}d</span></td>
         <td>${pct(g.gap_pct, 1)}</td><td>${g.gap_atr == null ? '—' : g.gap_atr.toFixed(2) + '×'}</td>
         <td style="font-weight:600">${g.vol_x == null ? '—' : g.vol_x.toFixed(1) + '×'}</td>
         <td style="cursor:pointer;border-bottom:1px dotted var(--muted)" onclick="event.stopPropagation(); loadPlan('${r.ticker}', ${r.price}, ${g.low})" title="stop onder de low van de gapdag · klik om in de calculator te laden">$${fmtPrice(g.low)}</td>
-        <td>${pct(g.dist_low_pct, 1)}</td>
+        <td>${lvVs(r, g.low, pct(g.dist_low_pct, 1))}</td>
         <td style="color:${g.held ? 'var(--green)' : 'var(--red)'};font-weight:600">${g.held ? 'JA' : 'NEE'}</td>
-        <td>${r.rs_rating ?? '—'}</td><td>${bdgCell(r, 'gu')}</td><td>${zoneCell(r)}</td><td>${erCell(r)}</td>${dcCell(r, 'gu')}</tr>` + dcForm(r, 'gu', 15);
+        <td>${r.rs_rating ?? '—'}</td><td>${bdgCell(r, 'gu')}</td><td>${lvZone(r)}</td><td>${erCell(r)}</td>${dcCell(r, 'gu')}</tr>` + dcForm(r, 'gu', 15);
     }).join('');
   }
+  lvAfterRender();
 }
 
 // ────────────────────────────────────────────────
@@ -3341,6 +3453,7 @@ function renderSwing() {
     tb.innerHTML = rows.map(r => r._pending
       ? `<tr><td data-tk="${r.ticker}"><span style="color:var(--accent);font-weight:600">${r.ticker}</span>${saLink(r.ticker)}${chLink(r.ticker)}</td><td colspan="17" class="loading-msg" style="text-align:left">Nog geen data — wordt na de volgende nachtelijke run geanalyseerd (als Yahoo de ticker kent).</td></tr>`
       : swRow(r)).join('');
+    lvAfterRender();
     return;
   }
   if (swMode === 'mkt') {
@@ -3352,6 +3465,7 @@ function renderSwing() {
   if (!rows.length) { tb.innerHTML = '<tr><td colspan="18" class="loading-msg">No tickers match</td></tr>'; return; }
 
   tb.innerHTML = rows.map(swRow).join('');
+  lvAfterRender();
 }
 
 function erCell(r) {
@@ -3407,14 +3521,13 @@ function swRow(r) {
     const lod = r.lod_dist == null ? '—' : `<span class="${r.lod_dist > 60 ? 'neg' : ''}">${r.lod_dist}%</span>`;
     return `<tr>
       <td data-tk="${r.ticker}" title="${r.name || ''}"><span style="color:var(--accent);font-weight:600">${r.ticker}</span>${saLink(r.ticker)}${chLink(r.ticker)} <span style="font-size:8px;color:var(--muted)">${src}</span><div class="bdg-line">${bdgSlot(r.ticker)}</div></td>
-      <td>$${fmtPrice(r.price)}</td>
-      <td>${pct(r.chg_1d)}</td>
+      ${lvPxCells(r, r.plan_entry_hi ? { entry: r.plan_entry_hi, stop: r.plan_stop } : null)}
       <td><span class="dna-dots">${dots}</span></td>
       <td class="${rsCls}">${r.rs_rating ?? '—'}</td>
       <td>${rsDelta(r.rs_chg_1m)}</td>
       <td class="${stCls}">${STAGE_LABEL[r.stage] || '—'}</td>
       <td>${r.adr_pct ?? '—'}</td>
-      <td class="${extCls}">${r.atr_mult_50 == null ? '—' : (r.atr_mult_50 > 0 ? '+' : '') + r.atr_mult_50.toFixed(1)}</td>
+      <td class="${extCls}">${r.atr_mult_50 == null ? '—' : `<span ${lvA(r.ticker, 'zn', { c0: r.price, z0: r.atr_mult_50, atr: r.atr, ext: 1 })}>${(r.atr_mult_50 > 0 ? '+' : '') + r.atr_mult_50.toFixed(1)}</span>`}</td>
       <td>${r.off_52w_high == null ? '—' : r.off_52w_high.toFixed(1) + '%'}</td>
       <td>${fmtDollarVol(r.avg_dollar_vol)}</td>
       <td>${lod}</td>
