@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 02:49 UTC",
+  "updated_at": "2026-12-26 02:34 UTC",
   "updated_date": "2026-12-24",
   "thresholds": {
     "adr_pct_min": 3.0,
@@ -2146,7 +2146,7 @@
       "rs_rating_1m": 97,
       "rs_chg_1m": 1,
       "earnings_date": "2026-12-17",
-      "earnings_days": -8,
+      "earnings_days": -9,
       "dna": {
         "adr": true,
         "vol": true,
@@ -2432,7 +2432,7 @@
       "rs_rating_1m": 92,
       "rs_chg_1m": -1,
       "earnings_date": "2026-12-17",
-      "earnings_days": -8,
+      "earnings_days": -9,
       "dna": {
         "adr": true,
         "vol": true,
